@@ -15,13 +15,14 @@ import {
   Send,
   ExternalLink,
   ChevronDown,
+  Briefcase,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import profilePhoto from "@/assets/profile.jpg";
+import profilePhotoAsset from "@/assets/me.jpeg.asset.json";
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, { message: "Name must be at least 2 characters" }).max(100),
@@ -48,6 +49,7 @@ export const Route = createFileRoute("/")({
 const navLinks = [
   { label: "About", href: "#about" },
   { label: "Education", href: "#education" },
+  { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
@@ -167,7 +169,7 @@ function Index() {
               <div className="relative h-64 w-64 sm:h-80 sm:w-80 md:h-96 md:w-96">
                 <div className="absolute inset-0 rounded-full ring-emerald" />
                 <img
-                  src={profilePhoto}
+                  src={profilePhotoAsset.url}
                   alt="Amr Khaled Hesseny Mohamed"
                   className="h-full w-full rounded-full object-cover"
                   width={1024}
@@ -241,21 +243,66 @@ function Index() {
           <div className="rounded-2xl border border-border bg-surface p-8 sm:p-10 lg:p-12">
             <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
               <div>
-                <h3 className="font-display text-2xl font-bold sm:text-3xl">Faculty of Engineering</h3>
+                <h3 className="font-display text-2xl font-bold sm:text-3xl">B.Sc. Computer & Systems Engineering</h3>
                 <p className="mt-2 text-lg text-emerald">Zagazig University</p>
-                <p className="mt-1 text-muted-foreground">Computer & Systems Engineering Department</p>
+                <p className="mt-1 text-muted-foreground">Focusing on software architecture, embedded systems, and control algorithms.</p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <div className="rounded-xl border border-emerald/30 bg-emerald/10 px-5 py-3 text-center">
-                  <p className="text-xs uppercase tracking-wider text-muted-foreground">Year</p>
-                  <p className="font-display text-2xl font-bold text-emerald">3rd</p>
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground">Date</p>
+                  <p className="font-display text-xl font-bold text-emerald">2022 - 2027</p>
                 </div>
                 <div className="rounded-xl border border-emerald/30 bg-emerald/10 px-5 py-3 text-center">
-                  <p className="text-xs uppercase tracking-wider text-muted-foreground">Grade</p>
-                  <p className="font-display text-2xl font-bold text-emerald">Excellent</p>
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground">GPA</p>
+                  <p className="font-display text-2xl font-bold text-emerald">3.5</p>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience */}
+      <section id="experience" className="section-padding border-t border-border px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald/10 text-emerald">
+              <Briefcase className="h-5 w-5" />
+            </div>
+            <h2 className="font-display text-3xl font-bold sm:text-4xl">Experience</h2>
+          </div>
+          <div className="relative">
+            <div className="absolute left-4 top-0 h-full w-px bg-emerald/30 md:left-1/2" />
+            {experience.map((role, index) => (
+              <div
+                key={role.title}
+                className={`relative mb-8 flex flex-col gap-4 md:grid md:grid-cols-2 md:gap-12 ${
+                  index % 2 === 0 ? "" : "md:direction-rtl"
+                }`}
+              >
+                <div
+                  className={`pl-12 md:pl-0 ${
+                    index % 2 === 0 ? "md:pr-12 md:text-right" : "md:order-2 md:pl-12 md:text-left"
+                  }`}
+                >
+                  <div className="rounded-2xl border border-border bg-surface p-6 card-hover">
+                    <h3 className="font-display text-xl font-bold sm:text-2xl">{role.title}</h3>
+                    <p className="mt-1 text-lg text-emerald">{role.company}</p>
+                    <p className="mt-3 leading-relaxed text-muted-foreground">{role.description}</p>
+                  </div>
+                </div>
+                <div
+                  className={`pl-12 md:pl-0 ${
+                    index % 2 === 0 ? "md:order-2 md:pl-12 md:text-left" : "md:order-1 md:pr-12 md:text-right"
+                  }`}
+                >
+                  <span className="inline-flex items-center rounded-xl border border-emerald/30 bg-emerald/10 px-4 py-2 text-sm font-semibold text-emerald">
+                    {role.date}
+                  </span>
+                </div>
+                <div className="absolute left-4 top-6 flex h-4 w-4 -translate-x-1/2 items-center justify-center rounded-full bg-emerald ring-4 ring-background md:left-1/2" />
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -445,6 +492,23 @@ function Index() {
     </div>
   );
 }
+
+const experience = [
+  {
+    title: "Summer Trainee",
+    company: "Information Technology Institute (ITI)",
+    date: "July 2026 - Aug 2026",
+    description:
+      "Gained hands-on experience in building interactive, single-page web applications using React, focusing on component-based architecture, hooks, and modern frontend practices.",
+  },
+  {
+    title: "Field Trainee",
+    company: "Canal Company for Electricity Distribution",
+    date: "Aug 2025 - Sep 2025",
+    description:
+      "Gained hands-on experience in electrical grid management, distribution system control, and applied theoretical engineering concepts in the field.",
+  },
+];
 
 function SkillCard({
   icon,
