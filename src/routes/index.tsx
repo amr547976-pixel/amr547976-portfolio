@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -16,13 +17,16 @@ import {
   ExternalLink,
   ChevronDown,
   Briefcase,
+  Menu,
+  X,
+  Home,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import profilePhotoAsset from "@/assets/me.jpeg.asset.json";
+import profilePhotoAsset from "@/assets/me-2.jpeg.asset.json";
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, { message: "Name must be at least 2 characters" }).max(100),
@@ -47,12 +51,13 @@ export const Route = createFileRoute("/")({
 });
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Education", href: "#education" },
-  { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "#home", icon: Home },
+  { label: "About", href: "#about", icon: User },
+  { label: "Education", href: "#education", icon: GraduationCap },
+  { label: "Experience", href: "#experience", icon: Briefcase },
+  { label: "Skills", href: "#skills", icon: Code2 },
+  { label: "Projects", href: "#projects", icon: Github },
+  { label: "Contact", href: "#contact", icon: Mail },
 ];
 
 function scrollToSection(href: string) {
@@ -63,6 +68,8 @@ function scrollToSection(href: string) {
 }
 
 function Index() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   const {
     register,
     handleSubmit,
@@ -85,15 +92,18 @@ function Index() {
       <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <a
-            href="#"
+            href="#home"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
+              setMobileMenuOpen(false);
             }}
             className="font-display text-xl font-bold tracking-tight text-gradient"
           >
             Amr.
           </a>
+
+          {/* Desktop nav */}
           <nav className="hidden items-center gap-1 md:flex">
             {navLinks.map((link) => (
               <a
@@ -109,18 +119,68 @@ function Index() {
               </a>
             ))}
           </nav>
-          <Button
-            size="sm"
-            onClick={() => scrollToSection("#contact")}
-            className="bg-emerald text-primary-foreground hover:bg-emerald/90 glow-emerald"
-          >
-            Hire Me
-          </Button>
+
+          <div className="flex items-center gap-2">
+            <Button
+              size="sm"
+              onClick={() => scrollToSection("#contact")}
+              className="hidden bg-emerald text-primary-foreground hover:bg-emerald/90 glow-emerald sm:inline-flex"
+            >
+              Hire Me
+            </Button>
+
+            {/* Mobile menu button */}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </Button>
+          </div>
         </div>
+
+        {/* Mobile nav */}
+        {mobileMenuOpen && (
+          <div className="border-t border-border/50 bg-background/95 backdrop-blur-md md:hidden">
+            <nav className="flex flex-col px-4 py-3">
+              {navLinks.map((link) => {
+                const Icon = link.icon;
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection(link.href);
+                      setMobileMenuOpen(false);
+                    }}
+                    className="flex items-center gap-3 rounded-md px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                  >
+                    <Icon className="h-4 w-4" />
+                    {link.label}
+                  </a>
+                );
+              })}
+              <Button
+                size="sm"
+                onClick={() => {
+                  scrollToSection("#contact");
+                  setMobileMenuOpen(false);
+                }}
+                className="mt-3 w-full bg-emerald text-primary-foreground hover:bg-emerald/90 glow-emerald"
+              >
+                Hire Me
+              </Button>
+            </nav>
+          </div>
+        )}
       </header>
 
       {/* Hero */}
-      <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pt-20 sm:px-6 lg:px-8">
+      <section id="home" className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pt-24 sm:px-6 lg:px-8">
         <div className="absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,color-mix(in_oklab,var(--color-emerald)_12%,transparent),transparent_60%)]" />
         </div>
@@ -253,8 +313,8 @@ function Index() {
                   <p className="font-display text-xl font-bold text-emerald">2022 - 2027</p>
                 </div>
                 <div className="rounded-xl border border-emerald/30 bg-emerald/10 px-5 py-3 text-center">
-                  <p className="text-xs uppercase tracking-wider text-muted-foreground">GPA</p>
-                  <p className="font-display text-2xl font-bold text-emerald">3.5</p>
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground">Grade</p>
+                  <p className="font-display text-2xl font-bold text-emerald">Excellent</p>
                 </div>
               </div>
             </div>
@@ -271,36 +331,23 @@ function Index() {
             </div>
             <h2 className="font-display text-3xl font-bold sm:text-4xl">Experience</h2>
           </div>
-          <div className="relative">
-            <div className="absolute left-4 top-0 h-full w-px bg-emerald/30 md:left-1/2" />
-            {experience.map((role, index) => (
-              <div
-                key={role.title}
-                className={`relative mb-8 flex flex-col gap-4 md:grid md:grid-cols-2 md:gap-12 ${
-                  index % 2 === 0 ? "" : "md:direction-rtl"
-                }`}
-              >
-                <div
-                  className={`pl-12 md:pl-0 ${
-                    index % 2 === 0 ? "md:pr-12 md:text-right" : "md:order-2 md:pl-12 md:text-left"
-                  }`}
-                >
-                  <div className="rounded-2xl border border-border bg-surface p-6 card-hover">
-                    <h3 className="font-display text-xl font-bold sm:text-2xl">{role.title}</h3>
-                    <p className="mt-1 text-lg text-emerald">{role.company}</p>
-                    <p className="mt-3 leading-relaxed text-muted-foreground">{role.description}</p>
+          <div className="relative max-w-3xl">
+            <div className="absolute left-4 top-0 h-full w-px bg-emerald/30 md:left-6" />
+            {experience.map((role) => (
+              <div key={role.title} className="relative mb-10 pl-12 md:pl-16">
+                <div className="absolute left-4 top-1.5 flex h-4 w-4 -translate-x-1/2 items-center justify-center rounded-full bg-emerald ring-4 ring-background md:left-6" />
+                <div className="rounded-2xl border border-border bg-surface p-6 card-hover">
+                  <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <h3 className="font-display text-xl font-bold sm:text-2xl">{role.title}</h3>
+                      <p className="text-lg text-emerald">{role.company}</p>
+                    </div>
+                    <span className="inline-flex w-fit items-center rounded-xl border border-emerald/30 bg-emerald/10 px-4 py-2 text-sm font-semibold text-emerald">
+                      {role.date}
+                    </span>
                   </div>
+                  <p className="leading-relaxed text-muted-foreground">{role.description}</p>
                 </div>
-                <div
-                  className={`pl-12 md:pl-0 ${
-                    index % 2 === 0 ? "md:order-2 md:pl-12 md:text-left" : "md:order-1 md:pr-12 md:text-right"
-                  }`}
-                >
-                  <span className="inline-flex items-center rounded-xl border border-emerald/30 bg-emerald/10 px-4 py-2 text-sm font-semibold text-emerald">
-                    {role.date}
-                  </span>
-                </div>
-                <div className="absolute left-4 top-6 flex h-4 w-4 -translate-x-1/2 items-center justify-center rounded-full bg-emerald ring-4 ring-background md:left-1/2" />
               </div>
             ))}
           </div>
@@ -495,18 +542,18 @@ function Index() {
 
 const experience = [
   {
-    title: "Summer Trainee",
-    company: "Information Technology Institute (ITI)",
-    date: "July 2026 - Aug 2026",
-    description:
-      "Gained hands-on experience in building interactive, single-page web applications using React, focusing on component-based architecture, hooks, and modern frontend practices.",
-  },
-  {
     title: "Field Trainee",
     company: "Canal Company for Electricity Distribution",
     date: "Aug 2025 - Sep 2025",
     description:
       "Gained hands-on experience in electrical grid management, distribution system control, and applied theoretical engineering concepts in the field.",
+  },
+  {
+    title: "Summer Trainee",
+    company: "Information Technology Institute (ITI)",
+    date: "July 2026 - Aug 2026",
+    description:
+      "Gained hands-on experience in building interactive, single-page web applications using React, focusing on component-based architecture, hooks, and modern frontend practices.",
   },
 ];
 
